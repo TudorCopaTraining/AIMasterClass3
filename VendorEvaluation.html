@@ -3,68 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COPA | Interactive AI Vendor Decision Simulator</title>
+  <title>COPA | Strategic Vendor Evaluation</title>
   <link rel="stylesheet" href="VendorEvaluation.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="header-container">
-      <span class="badge-pill">COPA Level 4 AI &amp; Automation Practitioner | Module 3 Interactive Simulator</span>
+      <span class="badge-pill">COPA Level 4 AI &amp; Automation Practitioner | Module 3</span>
       <h1>Module 3: AI Tools &amp; Automation Platforms</h1>
-      <p class="subtitle">Interactive Decision Simulator: Sales &amp; Recruitment Vendor Evaluation</p>
+      <p class="subtitle">Practical Task: Strategic Vendor Selection</p>
     </div>
   </header>
 
   <main class="main-content">
     <!-- Introduction Section -->
     <section class="card intro-card">
-      <h2>Interactive Decision Simulator: Sales &amp; Recruitment AI Selection</h2>
-      <p>Applying the principle of <em>"Start with the problem, not the technology,"</em> adjust business priority sliders below to watch each platform's <strong>Weighted Total Score</strong> update in real time for <strong>Apex Talent &amp; Commercial Solutions</strong>.</p>
-      <p class="instructions-prompt"><strong>How to Complete (Zero Typing Required):</strong> 1) Drag the priority weight sliders (1–5) to see which vendor leads for your business priorities, 2) Click your winning vendor card, and 3) Select at least <strong>2 strategic rationale drivers</strong> below to unlock the next task.</p>
+      <h2>Workshop Challenge: Strategic AI Vendor Selection</h2>
+      <p>Applying the principle of <em>"Start with the problem, not the technology,"</em> review the three shortlisted AI vendor profiles below for <strong>Apex Talent &amp; Commercial Solutions</strong>—a UK recruitment and B2B sales consultancy managing high-volume candidate CVs and client hiring contracts.</p>
+      <p class="instructions-prompt"><strong>Your Task:</strong> Compare the three vendor profiles below, select the best-fit vendor from the dropdown menu, and pick at least <strong>2 pre-written strategic justification statements</strong> to verify your choice and unlock the next task.</p>
     </section>
 
-    <!-- Vendor Profiles Overview Section (Clickable to Select!) -->
+    <!-- Step 1: Vendor Profiles Overview Section -->
     <section class="card profiles-section">
-      <h2>Step 1: Compare Shortlisted Sales &amp; Recruitment Vendors</h2>
+      <h2>Step 1: Compare Shortlisted AI Vendor Profiles</h2>
       <div class="vendor-grid">
-        <div class="vendor-card" data-vendor-card="A" onclick="selectVendor('A')">
+        <div class="vendor-card" data-vendor-card="A" onclick="syncVendorChoice('A')">
           <div class="vendor-header">
             <h3>Vendor A: HirePulse Outreach AI</h3>
             <span class="vendor-tag">High UX / Startup</span>
           </div>
           <ul class="vendor-specs">
             <li><strong>Cost &amp; TCO:</strong> £95/user/mo + £0.08 per AI email/CV parse (variable usage fees).</li>
-            <li><strong>Integration:</strong> Strong LinkedIn &amp; email copywriter; CSV export only (no ATS/CRM API).</li>
-            <li><strong>Security &amp; GDPR:</strong> Public shared cloud; trains on user prompts unless manually opted out.</li>
-            <li><strong>UX &amp; Adoption:</strong> Intuitive UI; adopted by recruiters &amp; SDRs in under 30 mins.</li>
+            <li><strong>Integration:</strong> Strong LinkedIn &amp; email writer; CSV export only (no ATS/CRM API).</li>
+            <li><strong>Security &amp; UK GDPR:</strong> Public shared cloud; uses prompts for model training unless opted out.</li>
+            <li><strong>UX &amp; Adoption:</strong> Consumer-grade interface; recruiters and SDRs adopt in under 30 mins.</li>
             <li><strong>Support:</strong> Email/chat support only (24-hr SLA); early-stage startup.</li>
           </ul>
         </div>
 
-        <div class="vendor-card" data-vendor-card="B" onclick="selectVendor('B')">
+        <div class="vendor-card" data-vendor-card="B" onclick="syncVendorChoice('B')">
           <div class="vendor-header">
             <h3>Vendor B: TalentVault Enterprise AI</h3>
             <span class="vendor-tag">Enterprise Governance</span>
           </div>
           <ul class="vendor-specs">
-            <li><strong>Cost &amp; TCO:</strong> £140/user/mo flat enterprise rate (predictable TCO, zero overages).</li>
+            <li><strong>Cost &amp; TCO:</strong> £140/user/mo flat enterprise licence (predictable TCO, zero overages).</li>
             <li><strong>Integration:</strong> Native bi-directional Bullhorn/Greenhouse ATS &amp; Salesforce/HubSpot CRM sync.</li>
-            <li><strong>Security &amp; GDPR:</strong> UK/EU isolated tenant, ISO 27001, zero data-retention &amp; auto PII redaction.</li>
-            <li><strong>UX &amp; Adoption:</strong> Admin-rich UI; requires a 2-hour onboarding workshop for teams.</li>
+            <li><strong>Security &amp; UK GDPR:</strong> UK/EU isolated tenant, ISO 27001, zero data-retention &amp; auto PII redaction.</li>
+            <li><strong>UX &amp; Adoption:</strong> Admin-rich dashboard; requires a 2-hour onboarding workshop for teams.</li>
             <li><strong>Support:</strong> Dedicated Customer Success Manager &amp; 99.95% uptime SLA.</li>
           </ul>
         </div>
 
-        <div class="vendor-card" data-vendor-card="C" onclick="selectVendor('C')">
+        <div class="vendor-card" data-vendor-card="C" onclick="syncVendorChoice('C')">
           <div class="vendor-header">
             <h3>Vendor C: LeadBot Suite</h3>
             <span class="vendor-tag">Low-Cost Legacy</span>
           </div>
           <ul class="vendor-specs">
-            <li><strong>Cost &amp; TCO:</strong> £45/user/mo budget licence + £4,500 mandatory custom connector fee.</li>
+            <li><strong>Cost &amp; TCO:</strong> £45/user/mo budget tier + £4,500 mandatory custom connector fee.</li>
             <li><strong>Integration:</strong> Basic sales cold-email tool; lacks CV parsing or interview scorecards.</li>
-            <li><strong>Security &amp; GDPR:</strong> US-only hosting; no automated candidate right-to-erasure workflows.</li>
+            <li><strong>Security &amp; UK GDPR:</strong> US-only hosting; no automated candidate right-to-erasure workflows.</li>
             <li><strong>UX &amp; Adoption:</strong> Dated multi-tab interface; low recruiter adoption in pilot tests.</li>
             <li><strong>Support:</strong> Community forum + 48-hr ticket queue; slow release cycle.</li>
           </ul>
@@ -72,155 +72,54 @@
       </div>
     </section>
 
-    <!-- Interactive Priority Weight Simulator (No Manual Score Inputs) -->
+    <!-- Step 2 & 3: Dropdown Selection & Prefilled Justification Statements (Zero Text Boxes) -->
     <section class="card task-card">
-      <h2>Step 2: Set Business Priority Weights</h2>
-      <p class="form-instructions">Drag the priority sliders (1 = Low Priority, 5 = Critical Priority) to see how each vendor performs against your business goals.</p>
+      <h2>Step 2: Select Optimal Vendor &amp; Strategic Justification</h2>
+      <p class="form-instructions">Choose your recommended vendor from the dropdown list, then select the pre-written justification statements that support your recommendation.</p>
 
-      <div class="table-responsive">
-        <table class="matrix-table">
-          <thead>
-            <tr>
-              <th>Business Priority Criterion</th>
-              <th style="width: 240px;">Your Priority Weight (1–5)</th>
-              <th>Vendor A (HirePulse)</th>
-              <th>Vendor B (TalentVault)</th>
-              <th>Vendor C (LeadBot)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. Cost &amp; TCO</strong> (Predictability &amp; hidden fees)</td>
-              <td>
-                <div class="slider-wrap">
-                  <input type="range" min="1" max="5" value="3" class="weight-slider" data-criterion="cost">
-                  <span class="weight-pill" id="w-val-cost">3 / 5</span>
-                </div>
-              </td>
-              <td>6 / 10</td>
-              <td>6 / 10</td>
-              <td>7 / 10</td>
-            </tr>
-            <tr>
-              <td><strong>2. Features &amp; ATS/CRM Integration</strong> (APIs &amp; workflow fit)</td>
-              <td>
-                <div class="slider-wrap">
-                  <input type="range" min="1" max="5" value="5" class="weight-slider" data-criterion="features">
-                  <span class="weight-pill" id="w-val-features">5 / 5</span>
-                </div>
-              </td>
-              <td>5 / 10</td>
-              <td>9 / 10</td>
-              <td>4 / 10</td>
-            </tr>
-            <tr>
-              <td><strong>3. Security &amp; UK GDPR</strong> (Candidate PII &amp; zero retention)</td>
-              <td>
-                <div class="slider-wrap">
-                  <input type="range" min="1" max="5" value="5" class="weight-slider" data-criterion="security">
-                  <span class="weight-pill" id="w-val-security">5 / 5</span>
-                </div>
-              </td>
-              <td>4 / 10</td>
-              <td>10 / 10</td>
-              <td>3 / 10</td>
-            </tr>
-            <tr>
-              <td><strong>4. User Experience (UX)</strong> (Ease of team adoption)</td>
-              <td>
-                <div class="slider-wrap">
-                  <input type="range" min="1" max="5" value="4" class="weight-slider" data-criterion="ux">
-                  <span class="weight-pill" id="w-val-ux">4 / 5</span>
-                </div>
-              </td>
-              <td>9 / 10</td>
-              <td>7 / 10</td>
-              <td>3 / 10</td>
-            </tr>
-            <tr>
-              <td><strong>5. Vendor Support &amp; SLAs</strong> (Stability &amp; onboarding)</td>
-              <td>
-                <div class="slider-wrap">
-                  <input type="range" min="1" max="5" value="3" class="weight-slider" data-criterion="support">
-                  <span class="weight-pill" id="w-val-support">3 / 5</span>
-                </div>
-              </td>
-              <td>5 / 10</td>
-              <td>9 / 10</td>
-              <td>5 / 10</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="justification-box" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <label for="vendor-selection"><strong>Recommended AI Platform (Dropdown Selection):</strong></label>
+        <select id="vendor-selection" onchange="syncVendorChoice(this.value)">
+          <option value="">-- Select Recommended Vendor --</option>
+          <option value="A">Vendor A: HirePulse Outreach AI</option>
+          <option value="B">Vendor B: TalentVault Enterprise AI</option>
+          <option value="C">Vendor C: LeadBot Suite</option>
+        </select>
 
-      <!-- Live Weighted Scoreboard -->
-      <div class="scoreboard-grid" id="live-scoreboard">
-        <div class="score-tile" id="tile-A">
-          <div class="tile-label">Vendor A: HirePulse</div>
-          <div class="tile-value" id="total-A">0</div>
-          <div style="font-size: 0.75rem; color: #64748B;">Weighted Points</div>
-        </div>
-        <div class="score-tile" id="tile-B">
-          <div class="tile-label">Vendor B: TalentVault</div>
-          <div class="tile-value" id="total-B">0</div>
-          <div style="font-size: 0.75rem; color: #64748B;">Weighted Points</div>
-        </div>
-        <div class="score-tile" id="tile-C">
-          <div class="tile-label">Vendor C: LeadBot</div>
-          <div class="tile-value" id="total-C">0</div>
-          <div style="font-size: 0.75rem; color: #64748B;">Weighted Points</div>
-        </div>
-      </div>
-
-      <!-- Interactive Vendor & Rationale Builder (No Text Box) -->
-      <div class="justification-box">
-        <label><strong>Step 3: Click Your Recommended Vendor:</strong></label>
-        <div class="vendor-choice-grid">
-          <button type="button" class="vendor-radio-card" data-choice="A" onclick="selectVendor('A')">
-            <span>🔘</span> Vendor A: HirePulse Outreach AI
-          </button>
-          <button type="button" class="vendor-radio-card" data-choice="B" onclick="selectVendor('B')">
-            <span>🔘</span> Vendor B: TalentVault Enterprise AI
-          </button>
-          <button type="button" class="vendor-radio-card" data-choice="C" onclick="selectVendor('C')">
-            <span>🔘</span> Vendor C: LeadBot Suite
-          </button>
-        </div>
-
-        <label style="margin-top: 1.15rem; display: block;"><strong>Step 4: Select Your Key Strategic Rationale Drivers (Choose at least 2 chips):</strong></label>
+        <label style="margin-top: 1.25rem; display: block;"><strong>Strategic Justification Statements (Click to select at least 2 pre-written statements):</strong></label>
         <div class="rationale-grid" id="rationale-chips">
-          <button type="button" class="rationale-chip" data-driver="gdpr" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B">
             <span>🛡️</span>
-            <span><strong>UK GDPR &amp; Zero Retention:</strong> Protects candidate CVs and client contracts inside an isolated UK/EU tenant.</span>
+            <span><strong>UK GDPR &amp; Candidate Privacy:</strong> Isolated UK/EU tenant hosting with ISO 27001 and zero data-retention guarantees protects sensitive candidate CVs and client contracts.</span>
           </button>
-          <button type="button" class="rationale-chip" data-driver="api" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B">
             <span>🔗</span>
-            <span><strong>Bi-Directional ATS &amp; CRM Sync:</strong> Eliminates manual CSV exports by integrating natively with Bullhorn &amp; Salesforce.</span>
+            <span><strong>Native ATS &amp; CRM Integration:</strong> Bi-directional APIs for Bullhorn/Greenhouse and Salesforce/HubSpot eliminate manual CSV exports and data silos.</span>
           </button>
-          <button type="button" class="rationale-chip" data-driver="tco" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B">
             <span>💷</span>
-            <span><strong>Predictable Enterprise TCO:</strong> Flat monthly licensing avoids surprise per-CV token overages or £4,500 connector fees.</span>
+            <span><strong>Predictable Total Cost of Ownership (TCO):</strong> Flat monthly licensing removes per-CV usage overages and avoids £4,500 custom connector fees.</span>
           </button>
-          <button type="button" class="rationale-chip" data-driver="sla" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B">
             <span>🤝</span>
-            <span><strong>Enterprise SLA &amp; Onboarding:</strong> Dedicated Customer Success Manager offsets the steeper initial learning curve.</span>
+            <span><strong>Enterprise SLA &amp; Onboarding Support:</strong> A dedicated Customer Success Manager and 99.95% uptime SLA offset the initial 2-hour team training requirement.</span>
           </button>
-          <button type="button" class="rationale-chip" data-driver="ux-only" data-best-for="A">
+          <button type="button" class="rationale-chip" data-best-for="A">
             <span>⚡</span>
-            <span><strong>Fastest Zero-Training UI:</strong> Prioritises immediate recruiter adoption over enterprise data residency controls.</span>
+            <span><strong>Zero-Training Rapid Adoption:</strong> Consumer-grade interface allows recruiters and SDRs to start drafting outreach in under 30 minutes despite public cloud hosting.</span>
           </button>
-          <button type="button" class="rationale-chip" data-driver="cheap-only" data-best-for="C">
+          <button type="button" class="rationale-chip" data-best-for="C">
             <span>🏷️</span>
-            <span><strong>Lowest Headline Seat Price:</strong> Minimises base monthly licence spend despite lacking native CV parsing.</span>
+            <span><strong>Lowest Headline Seat Cost:</strong> Minimises base monthly licence spend (£45/user) for basic cold emails despite lacking CV parsing and UK/EU hosting.</span>
           </button>
         </div>
       </div>
 
       <!-- Action Controls -->
       <div class="action-controls">
-        <button type="button" id="evaluate-btn" class="btn btn-primary">Verify Decision &amp; Unlock Next Task</button>
-        <button type="button" id="model-solution-btn" class="btn btn-secondary">💡 Auto-Simulate Optimal Choice</button>
-        <button type="button" id="reset-btn" class="btn btn-outline">Reset Simulator</button>
+        <button type="button" id="evaluate-btn" class="btn btn-primary">Verify &amp; Submit Selection</button>
+        <button type="button" id="model-solution-btn" class="btn btn-secondary">💡 Reveal Model Solution</button>
+        <button type="button" id="reset-btn" class="btn btn-outline">Reset Selection</button>
       </div>
 
       <div id="evaluation-feedback" class="feedback-area" aria-live="polite"></div>
@@ -230,7 +129,7 @@
     <div class="sequence-banner">
       <div>
         <span style="font-size: 10px; font-family: monospace; color: #38bdf8; font-weight: bold; text-transform: uppercase; display: block;">Module 3 Sequence</span>
-        <span id="nav-status-text" style="font-size: 12px; color: #f59e0b;">🔒 Complete your vendor selection &amp; rationale chips to unlock the next task</span>
+        <span id="nav-status-text" style="font-size: 12px; color: #f59e0b;">🔒 Select a vendor from the dropdown and pick at least 2 justification statements to unlock</span>
       </div>
       <a id="next-activity-btn" href="RecruitmentProcess.html" class="next-btn" style="pointer-events: none; opacity: 0.5;">
         <span>Proceed to Recruitment &amp; Sales Process Lab</span> &rarr;
@@ -239,50 +138,14 @@
   </main>
 
   <script>
-    let selectedVendor = null;
     const nextBtn = document.getElementById('next-activity-btn');
     const statusText = document.getElementById('nav-status-text');
+    const vendorSelect = document.getElementById('vendor-selection');
 
-    const vendorBenchmarks = {
-      A: { cost: 6, features: 5, security: 4, ux: 9, support: 5 },
-      B: { cost: 6, features: 9, security: 10, ux: 7, support: 9 },
-      C: { cost: 7, features: 4, security: 3, ux: 3, support: 5 }
-    };
-
-    function recalculateScores() {
-      const criteria = ['cost', 'features', 'security', 'ux', 'support'];
-      const totals = { A: 0, B: 0, C: 0 };
-
-      criteria.forEach(crit => {
-        const slider = document.querySelector(`.weight-slider[data-criterion="${crit}"]`);
-        const weight = parseInt(slider.value, 10) || 1;
-        document.getElementById(`w-val-${crit}`).textContent = `${weight} / 5`;
-
-        ['A', 'B', 'C'].forEach(v => {
-          totals[v] += weight * vendorBenchmarks[v][crit];
-        });
-      });
-
-      const maxVal = Math.max(totals.A, totals.B, totals.C);
-      ['A', 'B', 'C'].forEach(v => {
-        document.getElementById(`total-${v}`).textContent = totals[v];
-        const tile = document.getElementById(`tile-${v}`);
-        if (totals[v] === maxVal && maxVal > 0) tile.classList.add('leader');
-        else tile.classList.remove('leader');
-      });
-
-      return totals;
-    }
-
-    function selectVendor(vendorCode) {
-      selectedVendor = vendorCode;
+    function syncVendorChoice(vendorCode) {
+      vendorSelect.value = vendorCode;
       document.querySelectorAll('.vendor-card').forEach(card => {
         card.classList.toggle('selected-vendor', card.getAttribute('data-vendor-card') === vendorCode);
-      });
-      document.querySelectorAll('.vendor-radio-card').forEach(btn => {
-        const isMatch = btn.getAttribute('data-choice') === vendorCode;
-        btn.classList.toggle('active', isMatch);
-        btn.querySelector('span').textContent = isMatch ? '✅' : '🔘';
       });
     }
 
@@ -292,77 +155,58 @@
       });
     });
 
-    document.querySelectorAll('.weight-slider').forEach(el => {
-      el.addEventListener('input', recalculateScores);
-    });
-
     function unlockNextTask() {
       nextBtn.style.pointerEvents = "auto";
       nextBtn.style.opacity = "1";
       statusText.style.color = "#34d399";
-      statusText.innerText = "✨ Decision verified! Ready for the next task.";
+      statusText.innerText = "✨ Selection verified! Ready for the next task.";
     }
 
-    document.getElementById('evaluate-btn').addEventListener('click', () => {
-      const feedbackDisplay = document.getElementById('evaluation-feedback');
+    document.getElementById('evaluate-btn').addEventListener('click', function() {
+      const vendorChoice = vendorSelect.value;
       const selectedChips = Array.from(document.querySelectorAll('.rationale-chip.selected'));
-      const totals = recalculateScores();
+      const feedbackDisplay = document.getElementById('evaluation-feedback');
 
-      if (!selectedVendor) {
-        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select a recommended vendor in Step 1 or Step 3 before verifying.</span>`;
+      if (!vendorChoice) {
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select a recommended vendor from the dropdown menu first.</span>`;
         return;
       }
 
       if (selectedChips.length < 2) {
-        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select at least 2 strategic rationale chips in Step 4 to justify your vendor choice (currently selected: ${selectedChips.length}/2).</span>`;
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select at least 2 pre-written strategic justification statements to support your choice.</span>`;
         return;
       }
 
-      const alignedChips = selectedChips.filter(c => c.getAttribute('data-best-for') === selectedVendor);
-      if (alignedChips.length < 1) {
-        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Your selected rationale chips contradict Vendor ${selectedVendor}'s profile. Review the vendor specs and align your justification drivers!</span>`;
+      const aligned = selectedChips.filter(c => c.getAttribute('data-best-for') === vendorChoice);
+      if (aligned.length < 2) {
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Your selected justification statements do not align with Vendor ${vendorChoice}'s profile. Review the vendor cards and adjust your selections.</span>`;
         return;
       }
 
-      feedbackDisplay.innerHTML = `<span class="success-text">✅ Decision Verified! You selected Vendor ${selectedVendor} (${totals[selectedVendor]} weighted pts) with ${selectedChips.length} strategic drivers.</span>`;
+      feedbackDisplay.innerHTML = `<span class="success-text">✅ Selection verified! You chose Vendor ${vendorChoice} and backed it up with ${aligned.length} aligned strategic justification statements.</span>`;
       unlockNextTask();
     });
 
-    document.getElementById('model-solution-btn').addEventListener('click', () => {
-      const defaultWeights = { cost: 3, features: 5, security: 5, ux: 4, support: 4 };
-      Object.entries(defaultWeights).forEach(([crit, val]) => {
-        document.querySelector(`.weight-slider[data-criterion="${crit}"]`).value = val;
-      });
-      recalculateScores();
-      selectVendor('B');
-
+    document.getElementById('model-solution-btn').addEventListener('click', function() {
+      syncVendorChoice('B');
       document.querySelectorAll('.rationale-chip').forEach(chip => {
         chip.classList.toggle('selected', chip.getAttribute('data-best-for') === 'B');
       });
 
       document.getElementById('evaluation-feedback').innerHTML =
-        `<span class="success-text">💡 Optimal Solution Simulated! Vendor B (TalentVault Enterprise AI) leads on weighted score due to UK GDPR isolation, native ATS/CRM APIs, and flat TCO.</span>`;
+        `<span class="success-text">💡 Model solution revealed! Vendor B (TalentVault Enterprise AI) is selected based on UK GDPR isolation, native ATS/CRM APIs, flat TCO, and enterprise SLA support.</span>`;
       unlockNextTask();
     });
 
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      selectedVendor = null;
-      document.querySelectorAll('.vendor-card').forEach(c => c.classList.remove('selected-vendor'));
-      document.querySelectorAll('.vendor-radio-card').forEach(b => {
-        b.classList.remove('active');
-        b.querySelector('span').textContent = '🔘';
-      });
+    document.getElementById('reset-btn').addEventListener('click', function() {
+      syncVendorChoice('');
       document.querySelectorAll('.rationale-chip').forEach(c => c.classList.remove('selected'));
       document.getElementById('evaluation-feedback').innerHTML = '';
       nextBtn.style.pointerEvents = "none";
       nextBtn.style.opacity = "0.5";
       statusText.style.color = "#f59e0b";
-      statusText.innerText = "🔒 Complete your vendor selection & rationale chips to unlock the next task";
-      recalculateScores();
+      statusText.innerText = "🔒 Select a vendor from the dropdown and pick at least 2 justification statements to unlock";
     });
-
-    recalculateScores();
   </script>
 </body>
 </html>
-Summary of Updates (
