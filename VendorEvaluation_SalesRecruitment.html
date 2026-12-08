@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPA | Sales &amp; Recruitment Vendor Evaluation Matrix</title>
+  <link rel="stylesheet" href="VendorEvaluation.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-container">
+      <span class="badge-pill">COPA Level 4 AI &amp; Automation Practitioner | Module 3</span>
+      <h1>Module 3: AI Tools &amp; Automation Platforms</h1>
+      <p class="subtitle">Practical Task: Sales &amp; Recruitment AI Vendor Evaluation Matrix</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Introduction Section -->
+    <section class="card intro-card">
+      <h2>Workshop Challenge: Selecting an AI Platform for Sales &amp; Recruitment</h2>
+      <p>Applying the principle of <em>"Start with the problem, not the technology,"</em> you must evaluate three competing AI vendor solutions for <strong>Apex Talent &amp; Commercial Solutions</strong>—a high-growth recruitment agency and B2B sales consultancy handling 12,000+ candidate CVs and sensitive client hiring contracts per quarter.</p>
+      <p class="instructions-prompt"><strong>Your Task:</strong> Review the three vendor profiles below, assign priority weights (1 to 5) to each evaluation criterion, score each vendor (1 to 10), select the optimal vendor, and provide your strategic justification.</p>
+    </section>
+
+    <!-- Vendor Profiles Overview Section -->
+    <section class="card profiles-section">
+      <h2>Shortlisted AI Vendor Profiles (Sales &amp; Recruitment)</h2>
+      <div class="vendor-grid">
+        <div class="vendor-card">
+          <div class="vendor-header">
+            <h3>Vendor A: HirePulse Outreach AI</h3>
+            <span class="vendor-tag">High UX / Startup</span>
+          </div>
+          <ul class="vendor-specs">
+            <li><strong>Cost &amp; TCO:</strong> £95/user/month + £0.08 per AI email/CV parse (variable overage fees).</li>
+            <li><strong>Features &amp; Integration:</strong> Slick LinkedIn &amp; email sequence writer; basic CSV export only (no native ATS/CRM webhook sync).</li>
+            <li><strong>Security &amp; UK GDPR:</strong> Public shared cloud; uses anonymised prompts for model training by default unless opted out.</li>
+            <li><strong>User Experience (UX):</strong> Consumer-grade interface; recruiters and SDRs adopt it in under 30 minutes.</li>
+            <li><strong>Support &amp; Roadmap:</strong> Email/chat support only (24-hour SLA); 14-month-old startup.</li>
+          </ul>
+        </div>
+
+        <div class="vendor-card">
+          <div class="vendor-header">
+            <h3>Vendor B: TalentVault Enterprise AI</h3>
+            <span class="vendor-tag">Enterprise Governance</span>
+          </div>
+          <ul class="vendor-specs">
+            <li><strong>Cost &amp; TCO:</strong> £140/user/month flat enterprise licence (predictable TCO, zero token overages).</li>
+            <li><strong>Features &amp; Integration:</strong> Native bi-directional APIs for Bullhorn/Greenhouse ATS &amp; Salesforce/HubSpot CRM, automated CV parsing, and call scoring.</li>
+            <li><strong>Security &amp; UK GDPR:</strong> UK/EU isolated tenant, ISO 27001, zero data-retention guarantee, and automated PII redaction.</li>
+            <li><strong>User Experience (UX):</strong> Functional admin-heavy dashboard; requires a 2-hour onboarding workshop for sales and talent teams.</li>
+            <li><strong>Support &amp; Roadmap:</strong> Dedicated Customer Success Manager, 99.95% uptime SLA, and established 8-year track record.</li>
+          </ul>
+        </div>
+
+        <div class="vendor-card">
+          <div class="vendor-header">
+            <h3>Vendor C: LeadBot Suite</h3>
+            <span class="vendor-tag">Low-Cost Legacy</span>
+          </div>
+          <ul class="vendor-specs">
+            <li><strong>Cost &amp; TCO:</strong> £45/user/month budget tier; £4,500 mandatory custom API connector fee.</li>
+            <li><strong>Features &amp; Integration:</strong> Strong cold-email templates for sales, but lacks recruitment CV parsing or interview scorecard automation.</li>
+            <li><strong>Security &amp; UK GDPR:</strong> US-only data hosting; Standard Contractual Clauses only, no automated candidate data-deletion workflows.</li>
+            <li><strong>User Experience (UX):</strong> Clunky legacy interface with frequent tab-switching; low recruiter adoption in pilot tests.</li>
+            <li><strong>Support &amp; Roadmap:</strong> Community forum + ticket queue (48-hour SLA); slow quarterly release cycle.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Evaluation Scoring Matrix Form -->
+    <section class="card task-card">
+      <h2>Sales &amp; Recruitment Vendor Scoring Matrix</h2>
+      <form id="evaluation-form">
+        <p class="form-instructions">Assign your criteria weights (1 = Low Priority, 5 = Critical Priority) and score each vendor from 1 to 10 based on the profiles above.</p>
+
+        <div class="table-responsive">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Evaluation Criterion</th>
+                <th>Weight (1–5)</th>
+                <th>Vendor A (HirePulse) (1–10)</th>
+                <th>Vendor B (TalentVault) (1–10)</th>
+                <th>Vendor C (LeadBot) (1–10)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Cost &amp; TCO</strong> (Predictable licensing &amp; hidden connector fees)</td>
+                <td><input type="number" min="1" max="5" class="weight-input" data-criterion="cost" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="A" data-crit="cost" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="B" data-crit="cost" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="C" data-crit="cost" required></td>
+              </tr>
+              <tr>
+                <td><strong>2. Features &amp; ATS/CRM Integration</strong> (Bi-directional APIs &amp; workflow fit)</td>
+                <td><input type="number" min="1" max="5" class="weight-input" data-criterion="features" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="A" data-crit="features" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="B" data-crit="features" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="C" data-crit="features" required></td>
+              </tr>
+              <tr>
+                <td><strong>3. Security &amp; UK GDPR Compliance</strong> (Candidate PII &amp; zero data retention)</td>
+                <td><input type="number" min="1" max="5" class="weight-input" data-criterion="security" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="A" data-crit="security" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="B" data-crit="security" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="C" data-crit="security" required></td>
+              </tr>
+              <tr>
+                <td><strong>4. User Experience (UX)</strong> (Ease of adoption for recruiters &amp; sales reps)</td>
+                <td><input type="number" min="1" max="5" class="weight-input" data-criterion="ux" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="A" data-crit="ux" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="B" data-crit="ux" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="C" data-crit="ux" required></td>
+              </tr>
+              <tr>
+                <td><strong>5. Vendor Support &amp; Stability</strong> (Enterprise SLAs &amp; product roadmap)</td>
+                <td><input type="number" min="1" max="5" class="weight-input" data-criterion="support" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="A" data-crit="support" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="B" data-crit="support" required></td>
+                <td><input type="number" min="1" max="10" class="score-input" data-vendor="C" data-crit="support" required></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Justification Section -->
+        <div class="justification-box">
+          <label for="vendor-selection"><strong>Final Vendor Recommendation:</strong></label>
+          <select id="vendor-selection" required>
+            <option value="">-- Select Recommended Sales &amp; Recruitment Vendor --</option>
+            <option value="A">Vendor A: HirePulse Outreach AI</option>
+            <option value="B">Vendor B: TalentVault Enterprise AI</option>
+            <option value="C">Vendor C: LeadBot Suite</option>
+          </select>
+
+          <label for="justification-text" style="margin-top: 1rem; display: block;"><strong>Strategic Justification:</strong> Explain why this vendor best addresses sales and recruitment requirements while managing UK GDPR and integration risks (minimum 10 words).</label>
+          <textarea id="justification-text" rows="4" placeholder="Detail your rationale regarding trade-offs between UK GDPR candidate privacy, ATS/CRM integration, licensing cost, and team adoption..." required></textarea>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="action-controls">
+          <button type="button" id="evaluate-btn" class="btn btn-primary">Verify &amp; Submit Evaluation</button>
+          <button type="button" id="model-solution-btn" class="btn btn-secondary">💡 Reveal Model Solution</button>
+          <button type="reset" id="reset-btn" class="btn btn-outline">Reset Matrix</button>
+        </div>
+
+        <div id="evaluation-feedback" class="feedback-area" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Sequence Progression Footer -->
+    <div class="sequence-banner">
+      <div>
+        <span style="font-size: 10px; font-family: monospace; color: #38bdf8; font-weight: bold; text-transform: uppercase; display: block;">Module 3 Sequence</span>
+        <span id="nav-status-text" style="font-size: 12px; color: #f59e0b;">🔒 Complete and verify your vendor evaluation to unlock the next task</span>
+      </div>
+      <a id="next-activity-btn" href="RecruitmentProcess.html" class="next-btn" style="pointer-events: none; opacity: 0.5;">
+        <span>Proceed to Recruitment &amp; Sales Process Lab</span> &rarr;
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const nextBtn = document.getElementById('next-activity-btn');
+    const statusText = document.getElementById('nav-status-text');
+
+    function unlockNextTask() {
+      nextBtn.style.pointerEvents = "auto";
+      nextBtn.style.opacity = "1";
+      statusText.style.color = "#34d399";
+      statusText.innerText = "✨ Evaluation verified! Ready for the next task.";
+    }
+
+    document.getElementById('evaluate-btn').addEventListener('click', function() {
+      const weights = document.querySelectorAll('.weight-input');
+      const scores = document.querySelectorAll('.score-input');
+      const vendorChoice = document.getElementById('vendor-selection').value;
+      const justification = document.getElementById('justification-text').value.trim();
+      const feedbackDisplay = document.getElementById('evaluation-feedback');
+
+      let allFilled = true;
+      weights.forEach(input => { if (!input.value) allFilled = false; });
+      scores.forEach(input => { if (!input.value) allFilled = false; });
+
+      if (!allFilled || !vendorChoice || justification.split(/\s+/).length < 10) {
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please ensure all matrix weights, scores, vendor selection, and a justification (at least 10 words) are completed.</span>`;
+        nextBtn.style.pointerEvents = "none";
+        nextBtn.style.opacity = "0.5";
+        statusText.style.color = "#f59e0b";
+        statusText.innerText = "🔒 Incomplete evaluation. Fill all fields to unlock.";
+        return;
+      }
+
+      feedbackDisplay.innerHTML = `<span class="success-text">✅ Evaluation submitted successfully! Your weighted Sales &amp; Recruitment matrix and strategic justification have been verified.</span>`;
+      unlockNextTask();
+    });
+
+    document.getElementById('model-solution-btn').addEventListener('click', function() {
+      const weights = document.querySelectorAll('.weight-input');
+      weights.forEach(w => {
+        const crit = w.getAttribute('data-criterion');
+        if (crit === 'security' || crit === 'features') w.value = '5';
+        else if (crit === 'ux' || crit === 'support') w.value = '4';
+        else w.value = '3';
+      });
+
+      const scores = document.querySelectorAll('.score-input');
+      scores.forEach(s => {
+        const vendor = s.getAttribute('data-vendor');
+        const crit = s.getAttribute('data-crit');
+        if (vendor === 'A') {
+          if (crit === 'ux') s.value = '9';
+          else if (crit === 'cost') s.value = '6';
+          else if (crit === 'features') s.value = '5';
+          else if (crit === 'support') s.value = '5';
+          else s.value = '4';
+        } else if (vendor === 'B') {
+          if (crit === 'security') s.value = '10';
+          else if (crit === 'features') s.value = '9';
+          else if (crit === 'support') s.value = '9';
+          else if (crit === 'ux') s.value = '7';
+          else s.value = '6';
+        } else if (vendor === 'C') {
+          if (crit === 'cost') s.value = '7';
+          else if (crit === 'features') s.value = '4';
+          else if (crit === 'support') s.value = '5';
+          else s.value = '3';
+        }
+      });
+
+      document.getElementById('vendor-selection').value = 'B';
+      document.getElementById('justification-text').value =
+        "Vendor B (TalentVault Enterprise AI) is recommended because UK GDPR candidate data protection (5/5) and native bi-directional ATS/CRM integration (5/5) are critical priorities for scaling recruitment and sales safely. While Vendor A offers faster initial UX and Vendor C has a lower headline licence fee, neither provides isolated UK/EU tenant hosting, zero data-retention guarantees, or seamless Bullhorn/Salesforce automation without costly custom workarounds.";
+
+      const feedbackDisplay = document.getElementById('evaluation-feedback');
+      feedbackDisplay.innerHTML = `<span class="success-text">💡 Model solution revealed! Review the weighted Sales &amp; Recruitment scores and expert justification above.</span>`;
+      unlockNextTask();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', function() {
+      document.getElementById('evaluation-feedback').innerHTML = '';
+      nextBtn.style.pointerEvents = "none";
+      nextBtn.style.opacity = "0.5";
+      statusText.style.color = "#f59e0b";
+      statusText.innerText = "🔒 Complete and verify your vendor evaluation to unlock the next task";
+    });
+  </script>
+</body>
+</html>
