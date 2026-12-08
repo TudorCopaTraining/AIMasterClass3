@@ -5,6 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>COPA | Sales &amp; Recruitment AI Vendor Selection</title>
   <link rel="stylesheet" href="VendorEvaluation.css">
+  <style>
+    /* Fallback & explicit visual states so Step 2 chips always highlight clearly */
+    .rationale-chip {
+      position: relative;
+      user-select: none;
+      border: 2px solid #CBD5E1;
+      border-left: 5px solid #0284C7;
+      background: #FFFFFF;
+    }
+    .rationale-chip.selected {
+      background: #0C2340 !important;
+      color: #FFFFFF !important;
+      border-color: #E31B23 !important;
+      border-left: 6px solid #E31B23 !important;
+      box-shadow: 0 4px 12px rgba(12, 35, 64, 0.22);
+    }
+    .rationale-chip.selected strong {
+      color: #38BDF8 !important;
+    }
+    .rationale-chip .chip-check {
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding-left: 0.5rem;
+    }
+  </style>
 </head>
 <body>
 
@@ -21,7 +47,7 @@
     <section class="card intro-card">
       <h2>Quick Challenge: Choose the Best AI Tool for Sales &amp; Recruitment</h2>
       <p>Applying <em>"Start with the problem, not the technology,"</em> compare the three AI platforms below for <strong>Apex Talent &amp; Commercial Solutions</strong> (a UK recruitment and B2B sales agency handling candidate CVs and client hiring contracts).</p>
-      <p class="instructions-prompt"><strong>How to Complete:</strong> Read the three vendor cards, click the best vendor for the business, and pick <strong>2 supporting reasons</strong> to unlock the next task. No typing or scoring required.</p>
+      <p class="instructions-prompt"><strong>How to Complete:</strong> Read the three vendor cards, click the best vendor for the business, and pick <strong>2 supporting reasons</strong> in Step 2 to unlock the next task. No typing or scoring required.</p>
     </section>
 
     <!-- Step 1: Clickable Vendor Cards -->
@@ -81,39 +107,47 @@
       </div>
     </section>
 
-    <!-- Step 2: Simple Clickable Reason Chips (No Scoring, No Text Boxes) -->
+    <!-- Step 2: Simple Clickable Reason Chips (Explicit onclick + high-contrast selected state) -->
     <section class="card task-card">
-      <h2>Step 2: Pick 2 Reasons Why Your Choice Fits Best</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.35rem;">
+        <h2 style="margin-bottom: 0;">Step 2: Pick 2 Reasons Why Your Choice Fits Best</h2>
+        <span id="chip-counter" style="background: #0C2340; color: #38BDF8; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 999px;">0 / 2 Selected</span>
+      </div>
       <p class="form-instructions">Click at least 2 cards below that match your selected vendor's strengths:</p>
 
       <div class="rationale-grid" id="rationale-chips">
-        <button type="button" class="rationale-chip" data-best-for="B">
+        <button type="button" class="rationale-chip" data-best-for="B" aria-pressed="false" onclick="toggleChip(this)">
           <span>🛡️</span>
           <span><strong>UK GDPR Protection:</strong> Isolated UK/EU hosting with zero data retention keeps candidate CVs safe.</span>
+          <span class="chip-check">○</span>
         </button>
-        <button type="button" class="rationale-chip" data-best-for="B">
+        <button type="button" class="rationale-chip" data-best-for="B" aria-pressed="false" onclick="toggleChip(this)">
           <span>🔗</span>
           <span><strong>ATS &amp; CRM Sync:</strong> Connects directly to Bullhorn and Salesforce without manual CSV exports.</span>
+          <span class="chip-check">○</span>
         </button>
-        <button type="button" class="rationale-chip" data-best-for="B">
+        <button type="button" class="rationale-chip" data-best-for="B" aria-pressed="false" onclick="toggleChip(this)">
           <span>💷</span>
           <span><strong>Predictable Pricing:</strong> Flat monthly cost avoids per-CV charges or £4,500 add-on fees.</span>
+          <span class="chip-check">○</span>
         </button>
-        <button type="button" class="rationale-chip" data-best-for="A">
+        <button type="button" class="rationale-chip" data-best-for="A" aria-pressed="false" onclick="toggleChip(this)">
           <span>⚡</span>
           <span><strong>Fastest Staff Onboarding:</strong> Recruiters can start using the interface in under 30 minutes.</span>
+          <span class="chip-check">○</span>
         </button>
-        <button type="button" class="rationale-chip" data-best-for="C">
+        <button type="button" class="rationale-chip" data-best-for="C" aria-pressed="false" onclick="toggleChip(this)">
           <span>🏷️</span>
           <span><strong>Lowest Base Seat Price:</strong> Keeps initial monthly licence costs low for basic cold emails.</span>
+          <span class="chip-check">○</span>
         </button>
       </div>
 
       <!-- Action Controls -->
       <div class="action-controls">
-        <button type="button" id="evaluate-btn" class="btn btn-primary">Check My Choice</button>
-        <button type="button" id="model-solution-btn" class="btn btn-secondary">💡 Show Best Answer</button>
-        <button type="button" id="reset-btn" class="btn btn-outline">Reset</button>
+        <button type="button" id="evaluate-btn" class="btn btn-primary" onclick="evaluateChoice()">Check My Choice</button>
+        <button type="button" id="model-solution-btn" class="btn btn-secondary" onclick="showBestAnswer()">💡 Show Best Answer</button>
+        <button type="button" id="reset-btn" class="btn btn-outline" onclick="resetForm()">Reset</button>
       </div>
 
       <div id="evaluation-feedback" class="feedback-area" aria-live="polite"></div>
@@ -135,6 +169,27 @@
     let selectedVendor = null;
     const nextBtn = document.getElementById('next-activity-btn');
     const statusText = document.getElementById('nav-status-text');
+    const chipCounter = document.getElementById('chip-counter');
+
+    function updateChipCounter() {
+      const count = document.querySelectorAll('.rationale-chip.selected').length;
+      chipCounter.textContent = count + ' / 2 Selected';
+    }
+
+    function setChipState(chipEl, isSelected) {
+      chipEl.classList.toggle('selected', isSelected);
+      chipEl.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      const checkIcon = chipEl.querySelector('.chip-check');
+      if (checkIcon) {
+        checkIcon.textContent = isSelected ? '✓' : '○';
+      }
+      updateChipCounter();
+    }
+
+    function toggleChip(chipEl) {
+      const willSelect = !chipEl.classList.contains('selected');
+      setChipState(chipEl, willSelect);
+    }
 
     function selectVendor(vendorCode) {
       selectedVendor = vendorCode;
@@ -148,12 +203,6 @@
       });
     }
 
-    document.querySelectorAll('.rationale-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('selected');
-      });
-    });
-
     function unlockNextTask() {
       nextBtn.style.pointerEvents = "auto";
       nextBtn.style.opacity = "1";
@@ -161,7 +210,7 @@
       statusText.innerText = "✨ Unlocked! Ready for the next task.";
     }
 
-    document.getElementById('evaluate-btn').addEventListener('click', function() {
+    function evaluateChoice() {
       const feedbackDisplay = document.getElementById('evaluation-feedback');
       const selectedChips = Array.from(document.querySelectorAll('.rationale-chip.selected'));
 
@@ -183,33 +232,33 @@
 
       feedbackDisplay.innerHTML = `<span class="success-text">✅ Great job! You selected Vendor ${selectedVendor} and matched ${aligned.length} valid reasons.</span>`;
       unlockNextTask();
-    });
+    }
 
-    document.getElementById('model-solution-btn').addEventListener('click', function() {
+    function showBestAnswer() {
       selectVendor('B');
       document.querySelectorAll('.rationale-chip').forEach(chip => {
-        chip.classList.toggle('selected', chip.getAttribute('data-best-for') === 'B');
+        setChipState(chip, chip.getAttribute('data-best-for') === 'B');
       });
 
       document.getElementById('evaluation-feedback').innerHTML =
         `<span class="success-text">💡 Best Answer: Vendor B (TalentVault Enterprise AI) is the safest choice for Sales &amp; Recruitment because of UK GDPR data protection, direct ATS/CRM integration, and predictable pricing.</span>`;
       unlockNextTask();
-    });
+    }
 
-    document.getElementById('reset-btn').addEventListener('click', function() {
+    function resetForm() {
       selectedVendor = null;
       document.querySelectorAll('.vendor-card').forEach(c => c.classList.remove('selected-vendor'));
       document.querySelectorAll('.vendor-radio-card').forEach(b => {
         b.classList.remove('active');
         b.querySelector('span').textContent = '🔘';
       });
-      document.querySelectorAll('.rationale-chip').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('.rationale-chip').forEach(c => setChipState(c, false));
       document.getElementById('evaluation-feedback').innerHTML = '';
       nextBtn.style.pointerEvents = "none";
       nextBtn.style.opacity = "0.5";
       statusText.style.color = "#f59e0b";
       statusText.innerText = "🔒 Pick a vendor and 2 matching reasons to unlock the next task";
-    });
+    }
   </script>
 </body>
 </html>
