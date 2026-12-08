@@ -20,8 +20,8 @@
     <!-- Introduction Section -->
     <section class="card intro-card">
       <h2>Interactive Decision Simulator: Sales &amp; Recruitment AI Selection</h2>
-      <p>Applying the principle of <em>"Start with the problem, not the technology,"</em> adjust business priority sliders and vendor ratings below to watch each platform's <strong>Weighted Total Score</strong> update in real time for <strong>Apex Talent &amp; Commercial Solutions</strong>.</p>
-      <p class="instructions-prompt"><strong>How to Complete (Zero Typing Required):</strong> 1) Drag the priority weight sliders (1–5) and score dropdowns (1–10) to compare live totals, 2) Click your winning vendor card, and 3) Select at least <strong>3 strategic justification drivers</strong> below to validate your choice.</p>
+      <p>Applying the principle of <em>"Start with the problem, not the technology,"</em> adjust business priority sliders below to watch each platform's <strong>Weighted Total Score</strong> update in real time for <strong>Apex Talent &amp; Commercial Solutions</strong>.</p>
+      <p class="instructions-prompt"><strong>How to Complete (Zero Typing Required):</strong> 1) Drag the priority weight sliders (1–5) to see which vendor leads for your business priorities, 2) Click your winning vendor card, and 3) Select at least <strong>2 strategic rationale drivers</strong> below to unlock the next task.</p>
     </section>
 
     <!-- Vendor Profiles Overview Section (Clickable to Select!) -->
@@ -72,17 +72,17 @@
       </div>
     </section>
 
-    <!-- Interactive Weighted Scoring Simulator -->
+    <!-- Interactive Priority Weight Simulator (No Manual Score Inputs) -->
     <section class="card task-card">
-      <h2>Step 2: Live Weighted Evaluation Simulator</h2>
-      <p class="form-instructions">Slide the priority weights (1–5) and adjust vendor scores (1–10) to calculate live weighted totals out of 250.</p>
+      <h2>Step 2: Set Business Priority Weights</h2>
+      <p class="form-instructions">Drag the priority sliders (1 = Low Priority, 5 = Critical Priority) to see how each vendor performs against your business goals.</p>
 
       <div class="table-responsive">
         <table class="matrix-table">
           <thead>
             <tr>
-              <th>Evaluation Criterion</th>
-              <th style="width: 190px;">Priority Weight (1–5)</th>
+              <th>Business Priority Criterion</th>
+              <th style="width: 240px;">Your Priority Weight (1–5)</th>
               <th>Vendor A (HirePulse)</th>
               <th>Vendor B (TalentVault)</th>
               <th>Vendor C (LeadBot)</th>
@@ -97,9 +97,9 @@
                   <span class="weight-pill" id="w-val-cost">3 / 5</span>
                 </div>
               </td>
-              <td><input type="number" min="1" max="10" value="6" class="score-input" data-vendor="A" data-crit="cost"></td>
-              <td><input type="number" min="1" max="10" value="6" class="score-input" data-vendor="B" data-crit="cost"></td>
-              <td><input type="number" min="1" max="10" value="7" class="score-input" data-vendor="C" data-crit="cost"></td>
+              <td>6 / 10</td>
+              <td>6 / 10</td>
+              <td>7 / 10</td>
             </tr>
             <tr>
               <td><strong>2. Features &amp; ATS/CRM Integration</strong> (APIs &amp; workflow fit)</td>
@@ -109,9 +109,9 @@
                   <span class="weight-pill" id="w-val-features">5 / 5</span>
                 </div>
               </td>
-              <td><input type="number" min="1" max="10" value="5" class="score-input" data-vendor="A" data-crit="features"></td>
-              <td><input type="number" min="1" max="10" value="9" class="score-input" data-vendor="B" data-crit="features"></td>
-              <td><input type="number" min="1" max="10" value="4" class="score-input" data-vendor="C" data-crit="features"></td>
+              <td>5 / 10</td>
+              <td>9 / 10</td>
+              <td>4 / 10</td>
             </tr>
             <tr>
               <td><strong>3. Security &amp; UK GDPR</strong> (Candidate PII &amp; zero retention)</td>
@@ -121,9 +121,9 @@
                   <span class="weight-pill" id="w-val-security">5 / 5</span>
                 </div>
               </td>
-              <td><input type="number" min="1" max="10" value="4" class="score-input" data-vendor="A" data-crit="security"></td>
-              <td><input type="number" min="1" max="10" value="10" class="score-input" data-vendor="B" data-crit="security"></td>
-              <td><input type="number" min="1" max="10" value="3" class="score-input" data-vendor="C" data-crit="security"></td>
+              <td>4 / 10</td>
+              <td>10 / 10</td>
+              <td>3 / 10</td>
             </tr>
             <tr>
               <td><strong>4. User Experience (UX)</strong> (Ease of team adoption)</td>
@@ -133,9 +133,9 @@
                   <span class="weight-pill" id="w-val-ux">4 / 5</span>
                 </div>
               </td>
-              <td><input type="number" min="1" max="10" value="9" class="score-input" data-vendor="A" data-crit="ux"></td>
-              <td><input type="number" min="1" max="10" value="7" class="score-input" data-vendor="B" data-crit="ux"></td>
-              <td><input type="number" min="1" max="10" value="3" class="score-input" data-vendor="C" data-crit="ux"></td>
+              <td>9 / 10</td>
+              <td>7 / 10</td>
+              <td>3 / 10</td>
             </tr>
             <tr>
               <td><strong>5. Vendor Support &amp; SLAs</strong> (Stability &amp; onboarding)</td>
@@ -145,9 +145,9 @@
                   <span class="weight-pill" id="w-val-support">3 / 5</span>
                 </div>
               </td>
-              <td><input type="number" min="1" max="10" value="5" class="score-input" data-vendor="A" data-crit="support"></td>
-              <td><input type="number" min="1" max="10" value="9" class="score-input" data-vendor="B" data-crit="support"></td>
-              <td><input type="number" min="1" max="10" value="5" class="score-input" data-vendor="C" data-crit="support"></td>
+              <td>5 / 10</td>
+              <td>9 / 10</td>
+              <td>5 / 10</td>
             </tr>
           </tbody>
         </table>
@@ -172,7 +172,7 @@
         </div>
       </div>
 
-      <!-- Interactive Vendor & Rationale Builder (Replaces Text Box) -->
+      <!-- Interactive Vendor & Rationale Builder (No Text Box) -->
       <div class="justification-box">
         <label><strong>Step 3: Click Your Recommended Vendor:</strong></label>
         <div class="vendor-choice-grid">
@@ -187,7 +187,7 @@
           </button>
         </div>
 
-        <label style="margin-top: 1.15rem; display: block;"><strong>Step 4: Select Your Key Strategic Rationale Drivers (Choose at least 3 chips):</strong></label>
+        <label style="margin-top: 1.15rem; display: block;"><strong>Step 4: Select Your Key Strategic Rationale Drivers (Choose at least 2 chips):</strong></label>
         <div class="rationale-grid" id="rationale-chips">
           <button type="button" class="rationale-chip" data-driver="gdpr" data-best-for="B">
             <span>🛡️</span>
@@ -243,6 +243,12 @@
     const nextBtn = document.getElementById('next-activity-btn');
     const statusText = document.getElementById('nav-status-text');
 
+    const vendorBenchmarks = {
+      A: { cost: 6, features: 5, security: 4, ux: 9, support: 5 },
+      B: { cost: 6, features: 9, security: 10, ux: 7, support: 9 },
+      C: { cost: 7, features: 4, security: 3, ux: 3, support: 5 }
+    };
+
     function recalculateScores() {
       const criteria = ['cost', 'features', 'security', 'ux', 'support'];
       const totals = { A: 0, B: 0, C: 0 };
@@ -253,9 +259,7 @@
         document.getElementById(`w-val-${crit}`).textContent = `${weight} / 5`;
 
         ['A', 'B', 'C'].forEach(v => {
-          const scoreInput = document.querySelector(`.score-input[data-vendor="${v}"][data-crit="${crit}"]`);
-          const score = Math.min(10, Math.max(1, parseInt(scoreInput.value, 10) || 0));
-          totals[v] += weight * score;
+          totals[v] += weight * vendorBenchmarks[v][crit];
         });
       });
 
@@ -288,7 +292,7 @@
       });
     });
 
-    document.querySelectorAll('.weight-slider, .score-input').forEach(el => {
+    document.querySelectorAll('.weight-slider').forEach(el => {
       el.addEventListener('input', recalculateScores);
     });
 
@@ -309,18 +313,18 @@
         return;
       }
 
-      if (selectedChips.length < 3) {
-        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select at least 3 strategic rationale chips in Step 4 to justify your vendor choice (currently selected: ${selectedChips.length}/3).</span>`;
+      if (selectedChips.length < 2) {
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select at least 2 strategic rationale chips in Step 4 to justify your vendor choice (currently selected: ${selectedChips.length}/2).</span>`;
         return;
       }
 
       const alignedChips = selectedChips.filter(c => c.getAttribute('data-best-for') === selectedVendor);
-      if (alignedChips.length < 2) {
+      if (alignedChips.length < 1) {
         feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Your selected rationale chips contradict Vendor ${selectedVendor}'s profile. Review the vendor specs and align your justification drivers!</span>`;
         return;
       }
 
-      feedbackDisplay.innerHTML = `<span class="success-text">✅ Decision Verified! You selected Vendor ${selectedVendor} (${totals[selectedVendor]} weighted pts) with ${selectedChips.length} aligned strategic drivers.</span>`;
+      feedbackDisplay.innerHTML = `<span class="success-text">✅ Decision Verified! You selected Vendor ${selectedVendor} (${totals[selectedVendor]} weighted pts) with ${selectedChips.length} strategic drivers.</span>`;
       unlockNextTask();
     });
 
@@ -357,8 +361,8 @@
       recalculateScores();
     });
 
-    // Initialise live totals on load
     recalculateScores();
   </script>
 </body>
 </html>
+Summary of Updates (
