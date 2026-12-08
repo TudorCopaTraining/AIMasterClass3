@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COPA | Sales &amp; Recruitment Vendor Evaluation</title>
+  <title>COPA | Sales &amp; Recruitment AI Vendor Selection</title>
   <link rel="stylesheet" href="VendorEvaluation.css">
 </head>
 <body>
@@ -17,108 +17,102 @@
   </header>
 
   <main class="main-content">
-    <!-- Introduction Section -->
+    <!-- Simple Briefing -->
     <section class="card intro-card">
-      <h2>Workshop Challenge: Selecting an AI Platform for Sales &amp; Recruitment</h2>
-      <p>Applying the principle of <em>"Start with the problem, not the technology,"</em> review three shortlisted AI vendor solutions for <strong>Apex Talent &amp; Commercial Solutions</strong>—a recruitment agency and B2B sales consultancy handling 12,000+ candidate CVs and client hiring contracts per quarter.</p>
-      <p class="instructions-prompt"><strong>Your Task:</strong> Compare the three vendor profiles below, click your recommended vendor, and select the key strategic reasons that justify your choice to unlock the next task.</p>
+      <h2>Quick Challenge: Choose the Best AI Tool for Sales &amp; Recruitment</h2>
+      <p>Applying <em>"Start with the problem, not the technology,"</em> compare the three AI platforms below for <strong>Apex Talent &amp; Commercial Solutions</strong> (a UK recruitment and B2B sales agency handling candidate CVs and client hiring contracts).</p>
+      <p class="instructions-prompt"><strong>How to Complete:</strong> Read the three vendor cards, click the best vendor for the business, and pick <strong>2 supporting reasons</strong> to unlock the next task. No typing or scoring required.</p>
     </section>
 
-    <!-- Vendor Profiles Overview Section -->
+    <!-- Step 1: Clickable Vendor Cards -->
     <section class="card profiles-section">
-      <h2>Step 1: Compare Shortlisted AI Vendors (Sales &amp; Recruitment)</h2>
+      <h2>Step 1: Compare &amp; Click Your Chosen Vendor</h2>
       <div class="vendor-grid">
         <div class="vendor-card" data-vendor-card="A" onclick="selectVendor('A')">
           <div class="vendor-header">
             <h3>Vendor A: HirePulse Outreach AI</h3>
-            <span class="vendor-tag">High UX / Startup</span>
+            <span class="vendor-tag">Fast Setup / Startup</span>
           </div>
           <ul class="vendor-specs">
-            <li><strong>Cost &amp; TCO:</strong> £95/user/month + £0.08 per AI email/CV parse (variable overage fees).</li>
-            <li><strong>Features &amp; Integration:</strong> Slick LinkedIn &amp; email sequence writer; basic CSV export only (no native ATS/CRM webhook sync).</li>
-            <li><strong>Security &amp; UK GDPR:</strong> Public shared cloud; uses anonymised prompts for model training by default unless opted out.</li>
-            <li><strong>User Experience (UX):</strong> Consumer-grade interface; recruiters and SDRs adopt it in under 30 minutes.</li>
-            <li><strong>Support &amp; Roadmap:</strong> Email/chat support only (24-hour SLA); 14-month-old startup.</li>
+            <li><strong>Cost:</strong> £95/user/mo + extra per-CV usage fees.</li>
+            <li><strong>Integration:</strong> CSV export only (no ATS or CRM sync).</li>
+            <li><strong>UK GDPR:</strong> Public cloud; trains on prompts by default.</li>
+            <li><strong>Ease of Use:</strong> Very easy to learn (under 30 mins).</li>
           </ul>
         </div>
 
         <div class="vendor-card" data-vendor-card="B" onclick="selectVendor('B')">
           <div class="vendor-header">
             <h3>Vendor B: TalentVault Enterprise AI</h3>
-            <span class="vendor-tag">Enterprise Governance</span>
+            <span class="vendor-tag">Secure &amp; Connected</span>
           </div>
           <ul class="vendor-specs">
-            <li><strong>Cost &amp; TCO:</strong> £140/user/month flat enterprise licence (predictable TCO, zero token overages).</li>
-            <li><strong>Features &amp; Integration:</strong> Native bi-directional APIs for Bullhorn/Greenhouse ATS &amp; Salesforce/HubSpot CRM, automated CV parsing, and call scoring.</li>
-            <li><strong>Security &amp; UK GDPR:</strong> UK/EU isolated tenant, ISO 27001, zero data-retention guarantee, and automated PII redaction.</li>
-            <li><strong>User Experience (UX):</strong> Functional admin-heavy dashboard; requires a 2-hour onboarding workshop for sales and talent teams.</li>
-            <li><strong>Support &amp; Roadmap:</strong> Dedicated Customer Success Manager, 99.95% uptime SLA, and established 8-year track record.</li>
+            <li><strong>Cost:</strong> £140/user/mo flat rate (no hidden fees).</li>
+            <li><strong>Integration:</strong> Direct sync with Bullhorn ATS &amp; Salesforce CRM.</li>
+            <li><strong>UK GDPR:</strong> Isolated UK/EU cloud &amp; zero data retention.</li>
+            <li><strong>Ease of Use:</strong> Requires a 2-hour team onboarding session.</li>
           </ul>
         </div>
 
         <div class="vendor-card" data-vendor-card="C" onclick="selectVendor('C')">
           <div class="vendor-header">
             <h3>Vendor C: LeadBot Suite</h3>
-            <span class="vendor-tag">Low-Cost Legacy</span>
+            <span class="vendor-tag">Budget Legacy</span>
           </div>
           <ul class="vendor-specs">
-            <li><strong>Cost &amp; TCO:</strong> £45/user/month budget tier; £4,500 mandatory custom API connector fee.</li>
-            <li><strong>Features &amp; Integration:</strong> Strong cold-email templates for sales, but lacks recruitment CV parsing or interview scorecard automation.</li>
-            <li><strong>Security &amp; UK GDPR:</strong> US-only data hosting; Standard Contractual Clauses only, no automated candidate data-deletion workflows.</li>
-            <li><strong>User Experience (UX):</strong> Clunky legacy interface with frequent tab-switching; low recruiter adoption in pilot tests.</li>
-            <li><strong>Support &amp; Roadmap:</strong> Community forum + ticket queue (48-hour SLA); slow quarterly release cycle.</li>
+            <li><strong>Cost:</strong> £45/user/mo + £4,500 custom connector fee.</li>
+            <li><strong>Integration:</strong> Basic sales emails only (no CV parsing).</li>
+            <li><strong>UK GDPR:</strong> US-only hosting; no auto candidate deletion.</li>
+            <li><strong>Ease of Use:</strong> Dated layout; slow team adoption.</li>
           </ul>
         </div>
       </div>
-    </section>
 
-    <!-- Simplified Vendor Selection & Rationale Section -->
-    <section class="card task-card">
-      <h2>Step 2: Select Your Recommended Vendor</h2>
-      <p class="form-instructions">Click the vendor card above or choose one of the three platforms below:</p>
-
-      <div class="vendor-choice-grid">
+      <div class="vendor-choice-grid" style="margin-top: 1rem;">
         <button type="button" class="vendor-radio-card" data-choice="A" onclick="selectVendor('A')">
-          <span>🔘</span> Vendor A: HirePulse Outreach AI
+          <span>🔘</span> Select Vendor A: HirePulse
         </button>
         <button type="button" class="vendor-radio-card" data-choice="B" onclick="selectVendor('B')">
-          <span>🔘</span> Vendor B: TalentVault Enterprise AI
+          <span>🔘</span> Select Vendor B: TalentVault
         </button>
         <button type="button" class="vendor-radio-card" data-choice="C" onclick="selectVendor('C')">
-          <span>🔘</span> Vendor C: LeadBot Suite
+          <span>🔘</span> Select Vendor C: LeadBot
         </button>
       </div>
+    </section>
 
-      <div class="justification-box">
-        <label><strong>Step 3: Select the Key Reasons for Your Choice (Pick at least 2):</strong></label>
-        <div class="rationale-grid" id="rationale-chips">
-          <button type="button" class="rationale-chip" data-driver="gdpr" data-best-for="B">
-            <span>🛡️</span>
-            <span><strong>UK GDPR &amp; Data Protection:</strong> Isolated UK/EU tenant with zero data retention protects candidate CVs and client contracts.</span>
-          </button>
-          <button type="button" class="rationale-chip" data-driver="api" data-best-for="B">
-            <span>🔗</span>
-            <span><strong>Native ATS &amp; CRM Sync:</strong> Bi-directional Bullhorn/Salesforce APIs eliminate manual CSV exports.</span>
-          </button>
-          <button type="button" class="rationale-chip" data-driver="tco" data-best-for="B">
-            <span>💷</span>
-            <span><strong>Predictable Licensing Cost:</strong> Flat monthly pricing avoids per-CV usage overages or £4,500 connector fees.</span>
-          </button>
-          <button type="button" class="rationale-chip" data-driver="ux" data-best-for="A">
-            <span>⚡</span>
-            <span><strong>Instant Team Adoption:</strong> Simple interface lets recruiters start in under 30 minutes with minimal training.</span>
-          </button>
-          <button type="button" class="rationale-chip" data-driver="budget" data-best-for="C">
-            <span>🏷️</span>
-            <span><strong>Lowest Base Seat Price:</strong> Minimises upfront monthly licence spend for basic cold-email outreach.</span>
-          </button>
-        </div>
+    <!-- Step 2: Simple Clickable Reason Chips (No Scoring, No Text Boxes) -->
+    <section class="card task-card">
+      <h2>Step 2: Pick 2 Reasons Why Your Choice Fits Best</h2>
+      <p class="form-instructions">Click at least 2 cards below that match your selected vendor's strengths:</p>
+
+      <div class="rationale-grid" id="rationale-chips">
+        <button type="button" class="rationale-chip" data-best-for="B">
+          <span>🛡️</span>
+          <span><strong>UK GDPR Protection:</strong> Isolated UK/EU hosting with zero data retention keeps candidate CVs safe.</span>
+        </button>
+        <button type="button" class="rationale-chip" data-best-for="B">
+          <span>🔗</span>
+          <span><strong>ATS &amp; CRM Sync:</strong> Connects directly to Bullhorn and Salesforce without manual CSV exports.</span>
+        </button>
+        <button type="button" class="rationale-chip" data-best-for="B">
+          <span>💷</span>
+          <span><strong>Predictable Pricing:</strong> Flat monthly cost avoids per-CV charges or £4,500 add-on fees.</span>
+        </button>
+        <button type="button" class="rationale-chip" data-best-for="A">
+          <span>⚡</span>
+          <span><strong>Fastest Staff Onboarding:</strong> Recruiters can start using the interface in under 30 minutes.</span>
+        </button>
+        <button type="button" class="rationale-chip" data-best-for="C">
+          <span>🏷️</span>
+          <span><strong>Lowest Base Seat Price:</strong> Keeps initial monthly licence costs low for basic cold emails.</span>
+        </button>
       </div>
 
       <!-- Action Controls -->
       <div class="action-controls">
-        <button type="button" id="evaluate-btn" class="btn btn-primary">Verify &amp; Submit Choice</button>
-        <button type="button" id="model-solution-btn" class="btn btn-secondary">💡 Reveal Model Solution</button>
+        <button type="button" id="evaluate-btn" class="btn btn-primary">Check My Choice</button>
+        <button type="button" id="model-solution-btn" class="btn btn-secondary">💡 Show Best Answer</button>
         <button type="button" id="reset-btn" class="btn btn-outline">Reset</button>
       </div>
 
@@ -129,7 +123,7 @@
     <div class="sequence-banner">
       <div>
         <span style="font-size: 10px; font-family: monospace; color: #38bdf8; font-weight: bold; text-transform: uppercase; display: block;">Module 3 Sequence</span>
-        <span id="nav-status-text" style="font-size: 12px; color: #f59e0b;">🔒 Select a vendor and at least 2 supporting reasons to unlock the next task</span>
+        <span id="nav-status-text" style="font-size: 12px; color: #f59e0b;">🔒 Pick a vendor and 2 matching reasons to unlock the next task</span>
       </div>
       <a id="next-activity-btn" href="RecruitmentProcess.html" class="next-btn" style="pointer-events: none; opacity: 0.5;">
         <span>Proceed to Recruitment &amp; Sales Process Lab</span> &rarr;
@@ -164,7 +158,7 @@
       nextBtn.style.pointerEvents = "auto";
       nextBtn.style.opacity = "1";
       statusText.style.color = "#34d399";
-      statusText.innerText = "✨ Selection verified! Ready for the next task.";
+      statusText.innerText = "✨ Unlocked! Ready for the next task.";
     }
 
     document.getElementById('evaluate-btn').addEventListener('click', function() {
@@ -172,22 +166,22 @@
       const selectedChips = Array.from(document.querySelectorAll('.rationale-chip.selected'));
 
       if (!selectedVendor) {
-        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select a vendor in Step 1 or Step 2 first.</span>`;
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please click a vendor in Step 1 first.</span>`;
         return;
       }
 
       if (selectedChips.length < 2) {
-        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please select at least 2 reasons in Step 3 to support your vendor choice.</span>`;
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ Please pick at least 2 reasons in Step 2 to support your choice.</span>`;
         return;
       }
 
       const aligned = selectedChips.filter(c => c.getAttribute('data-best-for') === selectedVendor);
-      if (aligned.length < 1) {
-        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ The reasons selected do not match Vendor ${selectedVendor}'s profile. Review the vendor specs and adjust your reasons.</span>`;
+      if (aligned.length < 2) {
+        feedbackDisplay.innerHTML = `<span class="error-text">⚠️ At least 2 selected reasons must match Vendor ${selectedVendor}'s strengths. Check the vendor card details and try again.</span>`;
         return;
       }
 
-      feedbackDisplay.innerHTML = `<span class="success-text">✅ Selection verified! You chose Vendor ${selectedVendor} and backed it up with ${selectedChips.length} strategic reasons.</span>`;
+      feedbackDisplay.innerHTML = `<span class="success-text">✅ Great job! You selected Vendor ${selectedVendor} and matched ${aligned.length} valid reasons.</span>`;
       unlockNextTask();
     });
 
@@ -197,8 +191,8 @@
         chip.classList.toggle('selected', chip.getAttribute('data-best-for') === 'B');
       });
 
-      const feedbackDisplay = document.getElementById('evaluation-feedback');
-      feedbackDisplay.innerHTML = `<span class="success-text">💡 Model solution revealed! Vendor B (TalentVault Enterprise AI) is the safest choice due to UK GDPR isolation, native ATS/CRM APIs, and predictable pricing.</span>`;
+      document.getElementById('evaluation-feedback').innerHTML =
+        `<span class="success-text">💡 Best Answer: Vendor B (TalentVault Enterprise AI) is the safest choice for Sales &amp; Recruitment because of UK GDPR data protection, direct ATS/CRM integration, and predictable pricing.</span>`;
       unlockNextTask();
     });
 
@@ -214,7 +208,7 @@
       nextBtn.style.pointerEvents = "none";
       nextBtn.style.opacity = "0.5";
       statusText.style.color = "#f59e0b";
-      statusText.innerText = "🔒 Select a vendor and at least 2 supporting reasons to unlock the next task";
+      statusText.innerText = "🔒 Pick a vendor and 2 matching reasons to unlock the next task";
     });
   </script>
 </body>
