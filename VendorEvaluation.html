@@ -5,6 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>COPA | Strategic Vendor Evaluation</title>
   <link rel="stylesheet" href="VendorEvaluation.css">
+  <style>
+    /* Explicit visual & interactive states so Step 2 justification chips always toggle clearly */
+    .rationale-chip {
+      position: relative;
+      user-select: none;
+      cursor: pointer;
+      border: 2px solid #CBD5E1;
+      border-left: 5px solid #0284C7;
+      background: #FFFFFF;
+      color: #0F172A;
+      transition: all 0.18s ease;
+    }
+    .rationale-chip:hover {
+      border-color: #0C2340;
+      background: #F8FAFC;
+    }
+    .rationale-chip.selected {
+      background: #0C2340 !important;
+      color: #FFFFFF !important;
+      border-color: #E31B23 !important;
+      border-left: 6px solid #E31B23 !important;
+      box-shadow: 0 4px 12px rgba(12, 35, 64, 0.22);
+    }
+    .rationale-chip.selected strong {
+      color: #38BDF8 !important;
+    }
+    .rationale-chip .chip-check {
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding-left: 0.5rem;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
 <body>
 
@@ -21,7 +55,7 @@
     <section class="card intro-card">
       <h2>Workshop Challenge: Strategic AI Vendor Selection</h2>
       <p>Applying the principle of <em>"Start with the problem, not the technology,"</em> review the three shortlisted AI vendor profiles below for <strong>Apex Talent &amp; Commercial Solutions</strong>—a UK recruitment and B2B sales consultancy managing high-volume candidate CVs and client hiring contracts.</p>
-      <p class="instructions-prompt"><strong>Your Task:</strong> Compare the three vendor profiles below, select the best-fit vendor from the dropdown menu, and pick at least <strong>2 pre-written strategic justification statements</strong> to verify your choice and unlock the next task.</p>
+      <p class="instructions-prompt"><strong>Your Task:</strong> Compare the three vendor profiles below, select the best-fit vendor from the dropdown menu, and pick at least <strong>2 pre-written strategic justification statements</strong> in Step 2 to verify your choice and unlock the next task.</p>
     </section>
 
     <!-- Step 1: Vendor Profiles Overview Section -->
@@ -72,10 +106,13 @@
       </div>
     </section>
 
-    <!-- Step 2 & 3: Dropdown Selection & Prefilled Justification Statements (Zero Text Boxes) -->
+    <!-- Step 2: Dropdown Selection & Prefilled Justification Statements (Zero Text Boxes) -->
     <section class="card task-card">
-      <h2>Step 2: Select Optimal Vendor &amp; Strategic Justification</h2>
-      <p class="form-instructions">Choose your recommended vendor from the dropdown list, then select the pre-written justification statements that support your recommendation.</p>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.35rem;">
+        <h2 style="margin-bottom: 0;">Step 2: Select Optimal Vendor &amp; Strategic Justification</h2>
+        <span id="chip-counter" style="background: #0C2340; color: #38BDF8; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 999px;">0 / 2 Selected</span>
+      </div>
+      <p class="form-instructions">Choose your recommended vendor from the dropdown list, then click at least 2 pre-written justification statements that support your recommendation.</p>
 
       <div class="justification-box" style="margin-top: 0; padding-top: 0; border-top: none;">
         <label for="vendor-selection"><strong>Recommended AI Platform (Dropdown Selection):</strong></label>
@@ -88,38 +125,44 @@
 
         <label style="margin-top: 1.25rem; display: block;"><strong>Strategic Justification Statements (Click to select at least 2 pre-written statements):</strong></label>
         <div class="rationale-grid" id="rationale-chips">
-          <button type="button" class="rationale-chip" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B" aria-pressed="false" onclick="toggleChip(this)">
             <span>🛡️</span>
             <span><strong>UK GDPR &amp; Candidate Privacy:</strong> Isolated UK/EU tenant hosting with ISO 27001 and zero data-retention guarantees protects sensitive candidate CVs and client contracts.</span>
+            <span class="chip-check">○</span>
           </button>
-          <button type="button" class="rationale-chip" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B" aria-pressed="false" onclick="toggleChip(this)">
             <span>🔗</span>
             <span><strong>Native ATS &amp; CRM Integration:</strong> Bi-directional APIs for Bullhorn/Greenhouse and Salesforce/HubSpot eliminate manual CSV exports and data silos.</span>
+            <span class="chip-check">○</span>
           </button>
-          <button type="button" class="rationale-chip" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B" aria-pressed="false" onclick="toggleChip(this)">
             <span>💷</span>
             <span><strong>Predictable Total Cost of Ownership (TCO):</strong> Flat monthly licensing removes per-CV usage overages and avoids £4,500 custom connector fees.</span>
+            <span class="chip-check">○</span>
           </button>
-          <button type="button" class="rationale-chip" data-best-for="B">
+          <button type="button" class="rationale-chip" data-best-for="B" aria-pressed="false" onclick="toggleChip(this)">
             <span>🤝</span>
             <span><strong>Enterprise SLA &amp; Onboarding Support:</strong> A dedicated Customer Success Manager and 99.95% uptime SLA offset the initial 2-hour team training requirement.</span>
+            <span class="chip-check">○</span>
           </button>
-          <button type="button" class="rationale-chip" data-best-for="A">
+          <button type="button" class="rationale-chip" data-best-for="A" aria-pressed="false" onclick="toggleChip(this)">
             <span>⚡</span>
             <span><strong>Zero-Training Rapid Adoption:</strong> Consumer-grade interface allows recruiters and SDRs to start drafting outreach in under 30 minutes despite public cloud hosting.</span>
+            <span class="chip-check">○</span>
           </button>
-          <button type="button" class="rationale-chip" data-best-for="C">
+          <button type="button" class="rationale-chip" data-best-for="C" aria-pressed="false" onclick="toggleChip(this)">
             <span>🏷️</span>
             <span><strong>Lowest Headline Seat Cost:</strong> Minimises base monthly licence spend (£45/user) for basic cold emails despite lacking CV parsing and UK/EU hosting.</span>
+            <span class="chip-check">○</span>
           </button>
         </div>
       </div>
 
       <!-- Action Controls -->
       <div class="action-controls">
-        <button type="button" id="evaluate-btn" class="btn btn-primary">Verify &amp; Submit Selection</button>
-        <button type="button" id="model-solution-btn" class="btn btn-secondary">💡 Reveal Model Solution</button>
-        <button type="button" id="reset-btn" class="btn btn-outline">Reset Selection</button>
+        <button type="button" id="evaluate-btn" class="btn btn-primary" onclick="evaluateChoice()">Verify &amp; Submit Selection</button>
+        <button type="button" id="model-solution-btn" class="btn btn-secondary" onclick="showBestAnswer()">💡 Reveal Model Solution</button>
+        <button type="button" id="reset-btn" class="btn btn-outline" onclick="resetForm()">Reset Selection</button>
       </div>
 
       <div id="evaluation-feedback" class="feedback-area" aria-live="polite"></div>
@@ -141,6 +184,27 @@
     const nextBtn = document.getElementById('next-activity-btn');
     const statusText = document.getElementById('nav-status-text');
     const vendorSelect = document.getElementById('vendor-selection');
+    const chipCounter = document.getElementById('chip-counter');
+
+    function updateChipCounter() {
+      const count = document.querySelectorAll('.rationale-chip.selected').length;
+      chipCounter.textContent = count + ' / 2 Selected';
+    }
+
+    function setChipState(chipEl, isSelected) {
+      chipEl.classList.toggle('selected', isSelected);
+      chipEl.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      const checkIcon = chipEl.querySelector('.chip-check');
+      if (checkIcon) {
+        checkIcon.textContent = isSelected ? '✓' : '○';
+      }
+      updateChipCounter();
+    }
+
+    function toggleChip(chipEl) {
+      const willSelect = !chipEl.classList.contains('selected');
+      setChipState(chipEl, willSelect);
+    }
 
     function syncVendorChoice(vendorCode) {
       vendorSelect.value = vendorCode;
@@ -149,12 +213,6 @@
       });
     }
 
-    document.querySelectorAll('.rationale-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('selected');
-      });
-    });
-
     function unlockNextTask() {
       nextBtn.style.pointerEvents = "auto";
       nextBtn.style.opacity = "1";
@@ -162,7 +220,7 @@
       statusText.innerText = "✨ Selection verified! Ready for the next task.";
     }
 
-    document.getElementById('evaluate-btn').addEventListener('click', function() {
+    function evaluateChoice() {
       const vendorChoice = vendorSelect.value;
       const selectedChips = Array.from(document.querySelectorAll('.rationale-chip.selected'));
       const feedbackDisplay = document.getElementById('evaluation-feedback');
@@ -185,28 +243,28 @@
 
       feedbackDisplay.innerHTML = `<span class="success-text">✅ Selection verified! You chose Vendor ${vendorChoice} and backed it up with ${aligned.length} aligned strategic justification statements.</span>`;
       unlockNextTask();
-    });
+    }
 
-    document.getElementById('model-solution-btn').addEventListener('click', function() {
+    function showBestAnswer() {
       syncVendorChoice('B');
       document.querySelectorAll('.rationale-chip').forEach(chip => {
-        chip.classList.toggle('selected', chip.getAttribute('data-best-for') === 'B');
+        setChipState(chip, chip.getAttribute('data-best-for') === 'B');
       });
 
       document.getElementById('evaluation-feedback').innerHTML =
         `<span class="success-text">💡 Model solution revealed! Vendor B (TalentVault Enterprise AI) is selected based on UK GDPR isolation, native ATS/CRM APIs, flat TCO, and enterprise SLA support.</span>`;
       unlockNextTask();
-    });
+    }
 
-    document.getElementById('reset-btn').addEventListener('click', function() {
+    function resetForm() {
       syncVendorChoice('');
-      document.querySelectorAll('.rationale-chip').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('.rationale-chip').forEach(c => setChipState(c, false));
       document.getElementById('evaluation-feedback').innerHTML = '';
       nextBtn.style.pointerEvents = "none";
       nextBtn.style.opacity = "0.5";
       statusText.style.color = "#f59e0b";
       statusText.innerText = "🔒 Select a vendor from the dropdown and pick at least 2 justification statements to unlock";
-    });
+    }
   </script>
 </body>
 </html>
